@@ -1,17 +1,19 @@
-//
-//  DevDeskApp.swift
-//  DevDesk
-//
-//  Created by brianchew on 17/10/25.
-//
-
 import SwiftUI
 
 @main
 struct DevDeskApp: App {
+    @StateObject private var viewModel = DashboardViewModel()
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("DevDesk", systemImage: "hammer.fill") {
+            DashboardMenu(vm: viewModel)
+        }
+        .menuBarExtraStyle(.window)
+
+        Settings {
+            PreferencesView(vm: viewModel)
         }
     }
 }
+
+
